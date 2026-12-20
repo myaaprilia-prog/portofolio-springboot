@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mya Aprilia | Personal Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css(v=4)}">
+
+    <style>
+        /* Profile initial */
+        .profile-initial {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(130px, 20vw, 230px);
+            font-weight: 800;
+            color: transparent;
+            background: linear-gradient(135deg, #40caff, #a56bff, #ff70c5);
+            background-clip: text;
+            -webkit-background-clip: text;
+            position: relative;
+        }
+
+        .profile-initial span {
+            font-size: 35px;
+            color: #ff70c5;
+            position: absolute;
+            top: 20%;
+            right: 20%;
+        }
+
+        /* Skill filter */
+        .skill-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .filter-button {
+            padding: 11px 24px;
+            border: 1px solid rgba(100, 190, 255, .4);
+            border-radius: 30px;
+            background: rgba(20, 25, 55, .7);
+            color: #d9d9ed;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: .3s;
+        }
+
+        .filter-button:hover,
+        .filter-button.active {
+            background: linear-gradient(100deg, #7655ff, #d65ebd);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(150, 90, 255, .35);
+        }
+
+        .hidden-skill {
+            display: none !important;
+        }
+
+        .skill-level {
+            color: #63cfff;
+            font-size: 12px;
+        }
+
+        .skill-note {
+            text-align: center;
+            margin-top: 25px;
+            color: #b9b6d5;
+        }
+
+        .skill-note span {
+            color: #ff70c5;
+        }
+
+        /* Education timeline handled in style.css */
+
+        /* Background movement */
+        .orb {
+            animation: floatingOrb 9s ease-in-out infinite alternate;
+        }
+
+        .orb-two {
+            animation-delay: 2s;
+        }
+
+        .orb-three {
+            animation-delay: 4s;
+        }
+
+        @keyframes floatingOrb {
+            from {
+                transform: translate3d(0, 0, 0);
+            }
+            to {
+                transform: translate3d(35px, -30px, 0);
+            }
+        }
+
+        .spark {
+            animation: sparkle 2.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes sparkle {
+            from {
+                opacity: .35;
+                transform: scale(.8) rotate(0deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1.2) rotate(25deg);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .profile-initial {
+                min-height: 230px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="background-grid"></div>
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+<div class="orb orb-three"></div>
+
+<header class="navbar">
+    <a href="#home" class="logo">MYA<span>✦</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="nav-button">Let's Talk ↗</a>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero section" id="home">
+
+    <div class="hero-content reveal">
+
+        <div class="status">
+            <span class="pulse"></span>
+            WELCOME TO MY DIGITAL SPACE
+        </div>
+
+        <p class="intro">HELLO, WORLD! I'M</p>
+
+        <h1>
+            MYA APRILIA<br>
+            <span class="gradient-text">MELANI PUTRI</span>
+        </h1>
+
+        <h2>
+            A passionate
+            <span class="typing">Software Engineering Student</span>
+        </h2>
+
+        <p class="hero-description"
+           th:text="${profile.deskripsi}">
+            Exploring technology, creativity, and innovation.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="primary-button">Explore My Work ↗</a>
+            <a href="#about" class="secondary-button">Discover More</a>
+        </div>
+
+        <div class="social-text">
+            <span>CREATIVE THINKER</span>
+            <span>✦</span>
+            <span>FUTURE DEVELOPER</span>
+        </div>
+
+    </div>
+
+    <div class="hero-visual reveal">
+
+        <div class="circle circle-one"></div>
+        <div class="circle circle-two"></div>
+        <div class="circle circle-three"></div>
+
+        <div class="profile-frame">
+            <div class="profile-initial">
+                M<span>✦</span>
+            </div>
+            <div class="profile-overlay">MY DIGITAL IDENTITY</div>
+        </div>
+
+        <div class="floating-card card-top">
+            <span>✦</span> CREATIVE
+        </div>
+
+        <div class="floating-card card-bottom">
+            <span>⌘</span> DEVELOPER
+        </div>
+
+        <div class="spark spark-one">✦</div>
+        <div class="spark spark-two">✧</div>
+        <div class="spark spark-three">✦</div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT ME -->
+<section class="about section" id="about">
+
+    <div class="section-heading reveal">
+        <span class="section-tag">// 01 — GET TO KNOW ME</span>
+        <h2>ABOUT <span class="gradient-text">ME</span></h2>
+        <p>A little introduction about myself.</p>
+    </div>
+
+    <div class="about-card glass reveal">
+
+        <div class="about-icon">✧</div>
+
+        <div>
+            <h3>Hello, I'm Mya! <span>♡</span></h3>
+
+            <p>
+                Saya adalah mahasiswa Teknologi Rekayasa Perangkat Lunak
+                di Politeknik Kelapa Sawit Citra Widya Edukasi. Saya memiliki
+                minat dalam bidang teknologi, terutama software development,
+                UI/UX design, dan pengembangan aplikasi.
+            </p>
+
+            <p>
+                Berawal dari latar belakang Akuntansi dan Keuangan,
+                saya terus belajar dan beradaptasi dengan dunia teknologi.
+                Saya senang mencoba hal baru, mengembangkan kreativitas,
+                serta meningkatkan kemampuan melalui proyek, perkuliahan,
+                dan kegiatan organisasi.
+            </p>
+
+            <div class="info-grid">
+
+                <div>
+                    <small>FULL NAME</small>
+                    <strong th:text="${profile.nama}">Mya Aprilia Melani Putri</strong>
+                </div>
+
+                <div>
+                    <small>STUDENT ID</small>
+                    <strong th:text="${profile.nim}">202515039</strong>
+                </div>
+
+                <div>
+                    <small>STUDY PROGRAM</small>
+                    <strong th:text="${profile.programStudi}">TRPL</strong>
+                </div>
+
+                <div>
+                    <small>INTEREST</small>
+                    <strong>Software Development</strong>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- EDUCATION -->
+<section class="education section" id="education">
+
+    <div class="section-heading reveal">
+        <span class="section-tag">// 02 — MY ACADEMIC JOURNEY</span>
+        <h2>MY <span class="gradient-text">EDUCATION</span></h2>
+        <p>Every step is part of my learning journey.</p>
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item glass reveal">
+            <span class="timeline-dot"></span>
+            <small>ELEMENTARY SCHOOL · GRADE 1–3</small>
+            <h3>SDN UPT Hiyang Bana SP1</h3>
+            <p>Elementary education from grade 1 to grade 3.</p>
+        </div>
+
+        <div class="timeline-item glass reveal">
+            <span class="timeline-dot"></span>
+            <small>ELEMENTARY SCHOOL · GRADE 4</small>
+            <h3>MI Islamiyah Keputon</h3>
+            <p>Continued elementary education in grade 4.</p>
+        </div>
+
+        <div class="timeline-item glass reveal">
+            <span class="timeline-dot"></span>
+            <small>ELEMENTARY SCHOOL · GRADE 5–6</small>
+            <h3>SD Islam Miftahul Huda</h3>
+            <p>Completed elementary education from grade 5 to grade 6.</p>
+        </div>
+
+        <div class="timeline-item glass reveal">
+            <span class="timeline-dot"></span>
+            <small>JUNIOR HIGH SCHOOL</small>
+            <h3>MTs Assaid Blado</h3>
+            <p>Continued my education at the junior high school level.</p>
+        </div>
+
+        <div class="timeline-item glass reveal">
+            <span class="timeline-dot"></span>
+            <small>VOCATIONAL HIGH SCHOOL</small>
+            <h3>SMKS Tunas Harapan Rimbo Bujang</h3>
+            <p>Accounting and Financial Institutions.</p>
+        </div>
+
+        <div class="timeline-item glass reveal">
+            <span class="timeline-dot"></span>
+            <small>UNIVERSITY · CURRENT</small>
+            <h3>Politeknik Kelapa Sawit Citra Widya Edukasi</h3>
+            <p>
+                Diploma IV — Teknologi Rekayasa Perangkat Lunak (TRPL).
+                Currently learning software development and information technology.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SKILLS -->
+<section class="skills section" id="skills">
+
+    <div class="section-heading reveal">
+        <span class="section-tag">// 03 — WHAT I CAN DO</span>
+        <h2>MY <span class="gradient-text">SKILLS</span></h2>
+        <p>Technical knowledge and personal abilities I continue to develop.</p>
+    </div>
+
+    <div class="skill-filters reveal">
+        <button type="button" class="filter-button active" data-filter="all">
+            All Skills
+        </button>
+
+        <button type="button" class="filter-button" data-filter="Menengah">
+            Menengah
+        </button>
+
+        <button type="button" class="filter-button" data-filter="Dasar">
+            Dasar
+        </button>
+    </div>
+
+    <div class="skill-grid">
+
+        <div class="skill-card glass reveal"
+             th:each="skill : ${skills}"
+             th:attr="data-level=${skill.tingkat}">
+
+            <div class="skill-top">
+                <h3 th:text="${skill.nama}">Skill Name</h3>
+                <span class="skill-level" th:text="${skill.tingkat}">Dasar</span>
+            </div>
+
+            <div class="skill-track">
+                <div class="skill-progress"
+                     th:style="${skill.tingkat == 'Menengah'} ? 'width:70%' : 'width:40%'">
+                </div>
+            </div>
+
+            <small>CONTINUOUS LEARNING ✦</small>
+        </div>
+
+    </div>
+
+    <p class="skill-note">
+        <span>✦</span> Always learning, always improving.
+    </p>
+
+</section>
+
+
+<!-- PROJECTS -->
+<section class="projects section" id="projects">
+
+    <div class="section-heading reveal">
+        <span class="section-tag">// 04 — MY CREATIVE WORKS</span>
+        <h2>MY <span class="gradient-text">PROJECTS</span></h2>
+        <p>A collection of projects from my learning journey.</p>
+    </div>
+
+    <div class="project-grid">
+
+        <article class="project-card glass reveal"
+                 th:each="project : ${projects}"
+                 th:classappend="${project.id == 4} ? ' project-featured' : ''">
+
+            <div class="project-header">
+                <span class="project-badge" th:if="${project.id == 4}">★ PROJECT UTAMA</span>
+                <div class="project-number">
+                    PROJECT / <span th:text="${project.id}">01</span>
+                </div>
+            </div>
+
+            <div class="project-symbol" th:text="${project.id == 4} ? '✦' : '⌘'">⌘</div>
+
+            <div class="project-body">
+                <h3 th:text="${project.judul}">Project Name</h3>
+
+                <p th:text="${project.deskripsi}">Project description</p>
+            </div>
+
+            <div class="project-tech">
+                ✦ <span th:text="${project.teknologi}">Technology</span>
+            </div>
+
+        </article>
+
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+
+    <div class="section-heading reveal">
+        <span class="section-tag">// 05 — LET'S CONNECT</span>
+        <h2>GET IN <span class="gradient-text">TOUCH</span></h2>
+        <p>Every great idea starts with a conversation.</p>
+    </div>
+
+    <div class="contact-card glass reveal">
+
+        <h3>Let's create something meaningful <span>✦</span></h3>
+
+        <form id="contactForm">
+
+            <input type="text" name="nama" placeholder="Your name" required>
+
+            <input type="email" name="email" placeholder="Your email" required>
+
+            <textarea name="pesan" rows="5"
+                      placeholder="Write your message..." required></textarea>
+
+            <button type="submit" class="primary-button">
+                Send Message ↗
+            </button>
+
+        </form>
+
+        <p id="formStatus"></p>
+
+        <div class="contact-email">
+            EMAIL:
+            <a th:href="'mailto:' + ${profile.email}"
+               th:text="${profile.email}">your@email.com</a>
+        </div>
+
+        <a th:href="${profile.github}" target="_blank" rel="noopener">
+            GITHUB PROFILE ↗
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+
+<footer>
+    <a href="#home" class="logo">MYA<span>✦</span></a>
+    <p>Turning curiosity into creativity and ideas into innovation.</p>
+    <small>© 2026 MYA APRILIA — ALL RIGHTS RESERVED</small>
+</footer>
+
+
+<script>
+
+// Scroll animation
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+});
+
+
+// Smooth scrolling
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+});
+
+
+// Skill filter
+const filterButtons = document.querySelectorAll('.filter-button');
+const skillCards = document.querySelectorAll('.skill-card');
+
+filterButtons.forEach(button => {
+    button.addEventListener('click', function() {
+
+        const selectedFilter = this.dataset.filter;
+
+        filterButtons.forEach(item => item.classList.remove('active'));
+        this.classList.add('active');
+
+        skillCards.forEach(card => {
+            const level = card.dataset.level;
+
+            if (selectedFilter === 'all' || level === selectedFilter) {
+                card.classList.remove('hidden-skill');
+            } else {
+                card.classList.add('hidden-skill');
+            }
+        });
+    });
+});
+
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const status = document.getElementById('formStatus');
+    const data = Object.fromEntries(new FormData(this).entries());
+
+    status.textContent = 'Sending message...';
+
+    try {
+        const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) throw new Error('Failed');
+
+        status.textContent = '✦ Message sent successfully!';
+        this.reset();
+
+    } catch (error) {
+        status.textContent = 'Unable to send message. Please try again.';
+    }
+});
+
+</script>
+
+</body>
+</html>
